@@ -37,23 +37,22 @@ const PORTFOLIO = {
   // image : chemin vers une image dans assets/ (facultatif)
   // github et demo : URL (facultatives)
   projects: [
-     {
+    {
       title: "Sécheresse – Pipeline de suivi des nappes d’Île-de-France",
-      context: "Projet personnel · Data Engineering · en cours depuis novembre 2026",
-      description: "Les nappes phréatiques alimentent l’irrigation, l’eau potable et les rivières en été : suivre leur niveau permet de voir une sécheresse s’installer bien avant qu’elle soit visible en surface. Je construis pas à pas un pipeline ELT qui collecte chaque jour les mesures des piézomètres franciliens depuis l’API publique Hub’Eau, les historise dans une base locale, puis les transforme avec dbt en indicateurs de sécheresse, en local (DuckDB) comme dans le cloud (Snowflake).",
+      context: "Projet personnel · Data Engineering · novembre – décembre 2026",
+      description: "Les nappes phréatiques alimentent l’irrigation, l’eau potable et les rivières en été : suivre leur niveau permet de voir une sécheresse s’installer bien avant qu’elle soit visible en surface. J’ai construit un pipeline ELT qui collecte chaque jour les mesures de 64 piézomètres franciliens (API Hub’Eau) et la météo (Open-Meteo), les transforme avec dbt sur trois bases (DuckDB, Snowflake, BigQuery) et les restitue dans un dashboard Power BI.",
       highlights: [
-        "Extraction de 6 471 stations sur 8 départements, sélection SQL de 64 stations suivies depuis au moins 10 ans",
-        "635 000 mesures journalières, jusqu’à plus de 50 ans d’historique, dans une base DuckDB",
-        "Ingestion robuste : pagination, relances automatiques en cas de panne, contrôles de complétude",
-        "Chargement incrémental et idempotent (clé composite, INSERT OR REPLACE), journalisé avec logging",
-        "Migration SQLite → DuckDB reconstruite depuis le brut, puis vérifiée en comparant les deux bases (EXCEPT)",
-        "Modélisation dbt en étoile (staging, faits, dimension) et indicateur de sécheresse standardisé, sur le principe de l’IPS du BRGM, avec 19 tests de données",
-        "Même projet dbt exécuté sur DuckDB et sur Snowflake (brut en VARIANT, dédoublonnage par QUALIFY) : résultats identiques vérifiés",
-        "À venir : météo Open-Meteo, orchestration Prefect, tableau de bord Streamlit"
+        "Ingestion incrémentale et idempotente de 636 000 mesures journalières (jusqu’à 50 ans d’historique), avec relances, contrôles de complétude et brut jamais écrasé",
+        "Modélisation dbt en étoile (staging, intermediate, marts) testée : indicateur de sécheresse standardisé (principe de l’IPS du BRGM), cumuls de pluie efficace sur 3 à 24 mois",
+        "Même projet dbt sur DuckDB, Snowflake et BigQuery grâce à un SQL portable : résultats identiques vérifiés",
+        "Data lake sur Google Cloud Storage : export Parquet partitionné, lu par BigQuery en tables externes, sans coût récurrent",
+        "Orchestration quotidienne avec Prefect (10 tâches, relances et délai maximal), version équivalente en DAG Airflow",
+        "Clustering KMeans des nappes selon leur réaction à la pluie : réactives, inertielles, peu liées, avec garde-fous contre les permutations de groupes",
+        "Dashboard Power BI sur les marts BigQuery : état actuel des nappes, signature des profils, une nappe face à sa pluie"
       ],
-      technologies: ["Python", "API REST", "JSON", "SQL", "DuckDB", "dbt", "Snowflake", "Git", "ELT"],
-      image: "secheresse-en-cours.png",
-      status: "🚧 Projet en cours : ingestion et modélisation dbt terminées (DuckDB et Snowflake). Prochaine étape : météo et orchestration Prefect.",
+      technologies: ["Python", "SQL", "dbt", "DuckDB", "BigQuery", "Cloud Storage", "Snowflake", "Prefect", "Airflow", "scikit-learn", "Power BI", "Git"],
+      image: "secheresse-dashboard.png",
+      status: "✅ Pipeline et dashboard terminés. En cours : finitions et nettoyage du code.",
       github: "https://github.com/kelly-lachance/eau_secheresse",
       demo: ""
     },
