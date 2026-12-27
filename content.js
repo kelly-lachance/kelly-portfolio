@@ -44,15 +44,15 @@ const PORTFOLIO = {
       highlights: [
         "Ingestion incrémentale et idempotente de 636 000 mesures journalières (jusqu’à 50 ans d’historique), avec relances, contrôles de complétude et brut jamais écrasé",
         "Modélisation dbt en étoile (staging, intermediate, marts) testée : indicateur de sécheresse standardisé (principe de l’IPS du BRGM), cumuls de pluie efficace sur 3 à 24 mois",
-        "Même projet dbt sur DuckDB, Snowflake et BigQuery grâce à un SQL portable : résultats identiques vérifiés",
+        "Même projet dbt sur DuckDB, Snowflake et BigQuery grâce à un SQL portable : 14 modèles et 59 tests au vert sur les trois bases",
         "Data lake sur Google Cloud Storage : export Parquet partitionné, lu par BigQuery en tables externes, sans coût récurrent",
-        "Orchestration quotidienne avec Prefect (10 tâches, relances et délai maximal), version équivalente en DAG Airflow",
+        "Orchestration quotidienne avec Prefect (10 tâches, relances et délai maximal ajouté après un incident réel), version équivalente en DAG Airflow",
         "Clustering KMeans des nappes selon leur réaction à la pluie : réactives, inertielles, peu liées, avec garde-fous contre les permutations de groupes",
-        "Dashboard Power BI sur les marts BigQuery : état actuel des nappes, signature des profils, une nappe face à sa pluie"
+        "Dashboard Power BI sur les marts BigQuery (mode Import, modèle en étoile) : état actuel des nappes, signature des profils, une nappe face à sa pluie"
       ],
       technologies: ["Python", "SQL", "dbt", "DuckDB", "BigQuery", "Cloud Storage", "Snowflake", "Prefect", "Airflow", "scikit-learn", "Power BI", "Git"],
       image: "secheresse-dashboard.png",
-      status: "✅ Pipeline et dashboard terminés. En cours : finitions et nettoyage du code.",
+      status: "✅ Projet terminé en décembre 2026 : pipeline quotidien, trois bases, data lake GCP, clustering et dashboard Power BI.",
       github: "https://github.com/kelly-lachance/eau_secheresse",
       demo: ""
     },
